@@ -1,3 +1,12 @@
+# Sina Shariati s3780481
+# Ashkan Nikjouyan s3195716
+
+# Output of time command (Since the exact duration of the code depends on the load on the cluster at the exact moment we submitted our spark job,
+# we want to mention that our measurements are taken in: 24 Nov, 15: 16)
+# real	0m26.423s
+# user	0m21.994s
+# sys	0m4.573s
+
 from collections.abc import Iterable
 import string
 
