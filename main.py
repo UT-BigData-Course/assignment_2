@@ -32,13 +32,23 @@ def build_book_unique_index(book: Book) -> Iterable[WordPair]:
 
 def main():
     sc = SparkContext(appName="assignment_2")
-    books = sc.wholeTextFiles("/data/doina/Gutenberg-books/30000-0.txt")
+    books = sc.wholeTextFiles("/data/doina/Gutenberg-books")
 
-    word_pairs = (
+    reverse_index = (
         books.map(remove_punctuation).map(lowercase).flatMap(build_book_unique_index)
     )
 
-    print(word_pairs.filter(lambda pair: pair[0] == "hello").collect())
+    print(
+        f"aurora is in: {reverse_index.filter(lambda pair: pair[0] == 'aurora').collect()}"
+    )
+
+    print(
+        f"zenith is in: {reverse_index.filter(lambda pair: pair[0] == 'zenith').collect()}"
+    )
+
+    print(
+        f"vampire is in: {reverse_index.filter(lambda pair: pair[0] == 'vampire').collect()}"
+    )
 
     sc.stop()
 
